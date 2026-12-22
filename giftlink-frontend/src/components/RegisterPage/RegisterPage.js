@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 
 import './RegisterPage.css';
 
+import { urlConfig } from '../../config'; //Task 1: Import urlConfig from `giftlink-frontend/src/config.js`
+import { useAppContext } from '../../context/AuthContext'; //Task 2: Import useAppContext `giftlink-frontend/context/AuthContext.js`
+import { useNavigate } from 'react-router-dom'; //Task 3: Import useNavigate from `react-router-dom` to handle navigation after successful registration.
+
+
+
+
 function RegisterPage() {
 
 
@@ -11,11 +18,55 @@ function RegisterPage() {
    const [lastName, setLastName] = useState('');
    const [email, setEmail] = useState('');
    const [password, setPassword] = useState('');
-
+   //includes a state for error message
+   const [showerr, setShowerr] = useState('');
+   // create a local variable for naviage and setIsLoggedIn
+   const navigate = useNavigate();
+   const { setIsLoggedIn } = useAppContext();
 
     // insert code here to create handleRegister function and include console.log
     const handleRegister = async () => {
-        console.log('Register button is clicked');
+        try{
+            const response = await fetch(`${urlConfig.backendUrl}/api/auth/register`,{
+                method: 'POST',
+                headers:{
+                    'Content-Type':'application/json',
+                },
+                body: JSON.stringify({
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    password: password
+                })
+            });
+            console.log('response portion passed');
+
+            // Task 1: Access data coming from fetch API
+            const data = await response.json();
+            // Task 2: Set user details
+            if (json.authtoken) {
+                sessionStorage.setItem('auth-token', json.authtoken);
+                sessionStorage.setItem('name', firstName);
+                sessionStorage.setItem('email', json.email);
+                //insert code for setting logged in state
+                 setIsLoggedIn(true);  
+                //insert code for navigating to MainPAge
+                navigate(`/app`);
+
+            }
+            
+            if (josn.error){
+                // Setting error message if registraation fails 
+                setShowerr(json.error);
+            }
+            // Task 5: Set an error message if the registration fails.
+            // Task 6: Display error message to enduser.
+
+
+            console.log('Register button is clicked');
+        } catch(e){
+            console.log("Error fetching detalis: " + e.message);
+        }
     }
          return (
             <div className="container mt-5">
@@ -58,6 +109,7 @@ function RegisterPage() {
                                 placeholder='email@mail.com'
                             />
                         </div>
+                        <div className="text-danger">{showerr</div>
                         <div className='form-group'> 
                             <label htmlFor='password' className='form-label'> Password</label>
                             <input
