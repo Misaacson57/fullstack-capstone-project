@@ -52,4 +52,51 @@ router.post('/register', async (req, res) => {
     }
 });
 
+
+router.post('/login', async (req, res) => {
+    try {
+        // Task 1: Connect to `giftsdb` in MongoDB through `connectToDatabase` in `db.js`.
+        const db = await connectToDatabase();
+        console.log('connected to db');
+        // Task 2: Access MongoDB `users` collection
+        const collection = db.collection('users');
+        console.log('connected to collection');
+        // Task 3: Check for user credentials in database
+        const theUser = await collection.findOne({ email: req.body.email});
+        console.log('user portion found');
+
+        // Task 4: Task 4: Check if the password matches the encrypyted password and send appropriate message on mismatch
+        if (theUser){
+            let result = await bcryptjs.compare(req.body.password, theUser.password);
+            console.log('existing user');
+            if (!result){
+                logger.error('Password Inccorect');
+                return res.status(401).json({ error: 'Wrong Password'});
+            }
+
+            // Task 5: Fetch user details from database
+            const userName =  theUser.firstName;
+            const userEmail =  theUser.email;
+    
+            // Task 6: Create JWT authentication if passwords match with user._id as payload
+            const payload = {
+                user: {
+                    id: theUser._id,
+                },
+            };
+            jwt.sign(user._id, JWT_SECRET);
+            logger.info('Signed in successfully');
+
+            res.json({authtoken, userName, userEmail });
+
+        } else {
+            logger.error('User Not Found');
+            return res.status(404).json({error: 'User Not Found'});
+        }
+  
+    } catch (e) {
+         return res.status(500).send('Internal server error');
+    }
+});
+
 module.exports = router;
