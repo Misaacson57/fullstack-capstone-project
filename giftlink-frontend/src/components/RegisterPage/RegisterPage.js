@@ -41,6 +41,10 @@ function RegisterPage() {
             });
             console.log('response portion passed');
 
+            const json = await response.json();
+            console.log('json data', json);
+            console.log('er', json.error);
+
             // Task 1: Access data coming from fetch API
             const data = await response.json();
             // Task 2: Set user details
