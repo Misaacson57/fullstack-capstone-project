@@ -45,8 +45,7 @@ function RegisterPage() {
             console.log('json data', json);
             console.log('er', json.error);
 
-            // Task 1: Access data coming from fetch API
-            const data = await response.json();
+
             // Task 2: Set user details
             if (json.authtoken) {
                 sessionStorage.setItem('auth-token', json.authtoken);
