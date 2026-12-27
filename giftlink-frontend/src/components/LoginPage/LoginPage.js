@@ -30,9 +30,9 @@ function LoginPage() {
     const handleLogin = async () => {
     try{
         //first task
-        const response = await fetch(`/api/auth/login`, {
+        const response = await fetch(`${urlConfig.backendUrl}/api/auth/login`, {
            //{{Insert code here}} //Task 7: Set method
-            method: 'GET',
+            method: 'POST',
 
            //{{Insert code here}} //Task 8: Set headers
             headers: {
