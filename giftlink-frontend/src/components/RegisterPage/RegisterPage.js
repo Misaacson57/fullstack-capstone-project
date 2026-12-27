@@ -109,7 +109,7 @@ function RegisterPage() {
                                 placeholder='email@mail.com'
                             />
                         </div>
-                        <div className="text-danger">{showerr</div>
+                        <div className="text-danger">{showerr}</div>
                         <div className='form-group'> 
                             <label htmlFor='password' className='form-label'> Password</label>
                             <input
