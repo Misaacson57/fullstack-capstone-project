@@ -59,7 +59,7 @@ function RegisterPage() {
 
             }
             
-            if (josn.error){
+            if (json.error){
                 // Setting error message if registraation fails 
                 setShowerr(json.error);
             }
